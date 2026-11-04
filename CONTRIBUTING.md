@@ -16,4 +16,4 @@ Please share only material that is already published or that you have the right 
 
 Contributions are signed and kept with their history. Disagreement is welcome; it is often the most useful result. Treat every tradition, and every person, with the respect you would want for your own.
 
-Questions: hector@whatifwe.community
+Questions: hector@ibarraconsulting.com

@@ -80,7 +80,7 @@ We want to settle these questions with partners before the benchmark runs. Each 
 - **Models.** Which models should be tested, and on what terms?
 - **Measurement.** Is identification plus fidelity the right pair of measures? What else would make the result convincing to you?
 
-Open an issue with a template from the **Issues** tab, or write to **hector@whatifwe.community**.
+Open an issue with a template from the **Issues** tab, or write to **hector@ibarraconsulting.com**.
 
 We especially welcome:
 
