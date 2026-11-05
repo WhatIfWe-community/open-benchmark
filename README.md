@@ -6,27 +6,32 @@ This is the first test in the [WhatIfWe](https://whatifwe.community) programme. 
 
 **Status:** design stage. Nothing has been run yet. We are inviting researchers, AI labs and practitioners of the traditions to help shape the design before it runs. See [How to take part](#how-to-take-part).
 
+**Working paper:** Ibarra, H. (2026). *Can AI reason from inside a tradition? A preregistered benchmark for tradition fidelity in language models.* Zenodo. [doi:10.5281/zenodo.23979453](https://doi.org/10.5281/zenodo.23979453)
+
 Website: [whatifwe.community/benchmark](https://whatifwe.community/benchmark) · Spanish: [whatifwe.community/es/benchmark](https://whatifwe.community/es/benchmark)
 
 ---
 
 ## Why this question
 
-A 2026 benchmark tested frontier models on ethical dilemmas rooted in Indigenous contexts and documented a **persona illusion**. The models adopt a tradition's vocabulary and tone while reaching individualistic, Western-default conclusions. The authors name three failures:
+A 2026 study tested language models on ethical dilemmas rooted in Indigenous contexts. It describes a **persona illusion**, or cultural masquerade: the models adopt an Indigenous persona on the surface while defaulting to individualistic conclusions. The study names a gap between *knowing about* a tradition's values and *reasoning from* them.
 
-- cultural masquerade
-- individualistic defaults
-- a persistent gap between *knowing about* a tradition's values and *reasoning from* them
+Source: Pegah Merrikhi, *Decoding the "WEIRD" Logic: A Benchmark for Cultural Value Drift in LLMs via Indigenous Ethical Dilemma*, Research Square, May 2026, doi:10.21203/rs.3.rs-9803014/v1. This is a preprint that has not been peer reviewed. It does not name the models it tested and reports no quantitative results.
 
-Better prompts do not close the gap.
+Other work points the same way.
 
-The field's usual response is to broaden sampling, with more people from more countries. That governs *whose preferences* enter a system. The persona illusion concerns something else: whether a system can hold a framework's internal logic well enough to reason inside it. A December 2025 preprint finds that diversity across models reduces knowledge collapse, up to a point. Collective intelligence and deliberation systems now operate at very large scale: DeepMind's Habermas Machine has been tested with 5,734 people, and vTaiwan has reached more than 200,000 people and informed 26 laws. None of these systems measures whether different ways of knowing *stay distinct* when they meet.
+- **Agarwal, Sitaram, Shukla and Vashistha** (Cornell and Microsoft Research; arXiv:2505.21548, 2025) tested Indian values and practices. They found that "an average American person is a better proxy for Indian cultural values than any Indic model" they tested, and that prompting strategies did not meaningfully improve alignment.
+- **Tan and colleagues** (ACL 2026) found GPT-4.1 reached only 57.4% accuracy in predicting subgroup value preferences from persona prompts.
+
+These studies leave open whether *instructions alone* can close the gap. Condition B below tests exactly that.
+
+The field's usual response is to broaden sampling, with more people from more countries. That governs *whose preferences* enter a system. The persona illusion concerns something else: whether a system can hold a framework's internal logic well enough to reason inside it. Hodel and West (University of Washington; arXiv:2512.15011, 2025) find that an ecosystem of diverse models slows knowledge collapse, up to an optimal level of diversity. Collective intelligence and deliberation systems now operate at very large scale: DeepMind's Habermas Machine has been tested with 5,734 people, and vTaiwan has reached more than 200,000 people and informed 26 laws. None of these systems measures whether different ways of knowing *stay distinct* when they meet.
 
 ## Hypothesis
 
 > On problems where traditions demonstrably reason differently, blinded practitioner judges identify the authoring tradition of **tradition-grounded agent** outputs above chance, **and above the rate for single-model outputs** on the same problems.
 
-The working view is that prompting alone is insufficient; the persona illusion shows this. The hypothesis is that **prompting plus partitioned retrieval plus a citation requirement** is sufficient.
+The working view is that prompting alone is insufficient, and the evidence above points that way. The hypothesis is that **prompting plus partitioned retrieval plus a citation requirement** is sufficient. Condition B tests the first half of that claim directly.
 
 ## Design
 
