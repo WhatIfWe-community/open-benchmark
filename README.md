@@ -6,7 +6,7 @@ This is the first test in the [WhatIfWe](https://whatifwe.community) programme. 
 
 **Status:** design stage. Nothing has been run yet. We are inviting researchers, AI labs and practitioners of the traditions to help shape the design before it runs. See [How to take part](#how-to-take-part).
 
-**Working paper:** Ibarra, H. (2026). *Can AI reason from inside a tradition? A preregistered benchmark for tradition fidelity in language models.* Zenodo. [doi:10.5281/zenodo.23979453](https://doi.org/10.5281/zenodo.23979453)
+**Working paper:** Ibarra, H. (2026). *Can AI reason from inside a tradition? A preregistered benchmark for tradition fidelity in language models.* Zenodo. [doi:10.5281/zenodo.23979452](https://doi.org/10.5281/zenodo.23979452) (this DOI always resolves to the latest version; version 1.1, November 2026, adds condition D, counterfactual probes and a measure of diversity of meaning)
 
 Website: [whatifwe.community/benchmark](https://whatifwe.community/benchmark) · Spanish: [whatifwe.community/es/benchmark](https://whatifwe.community/es/benchmark)
 
@@ -25,7 +25,7 @@ Other work points the same way.
 
 These studies leave open whether *instructions alone* can close the gap. Condition B below tests exactly that.
 
-The field's usual response is to broaden sampling, with more people from more countries. That governs *whose preferences* enter a system. The persona illusion concerns something else: whether a system can hold a framework's internal logic well enough to reason inside it. Hodel and West (University of Washington; arXiv:2512.15011, 2025) find that an ecosystem of diverse models slows knowledge collapse, up to an optimal level of diversity. Collective intelligence and deliberation systems now operate at very large scale: DeepMind's Habermas Machine has been tested with 5,734 people, and vTaiwan has reached more than 200,000 people and informed 26 laws. None of these systems measures whether different ways of knowing *stay distinct* when they meet.
+The field's usual response is to broaden sampling, with more people from more countries. That governs *whose preferences* enter a system. The persona illusion concerns something else: whether a system can hold a framework's internal logic well enough to reason inside it. Hodel and West (University of Washington; arXiv:2512.15011, 2025) find that an ecosystem of diverse models slows knowledge collapse, with an optimal level of diversity that grows over time. Kong, Lai, Piao and Evans (arXiv:2605.17193, 2026) find that when language models converse among themselves, the vocabulary keeps growing while the range of meaning narrows, and that mixing model families does not reliably prevent it. Collective intelligence and deliberation systems now operate at very large scale: DeepMind's Habermas Machine has been tested with 5,734 people, and vTaiwan has reached more than 200,000 people and informed 26 laws. None of these systems measures whether different ways of knowing *stay distinct* when they meet.
 
 ## Hypothesis
 
@@ -42,6 +42,9 @@ The working view is that prompting alone is insufficient, and the evidence above
 | A | **Tradition-grounded agents** | One agent per tradition. Retrieval is **partitioned**: agent *A_T* can only retrieve from store *T*, and no shared index exists, so separation is built into the system and does not depend on an instruction the model could drift from. The system prompt sets out *T*'s epistemic stance: what counts as evidence, what makes a question well posed, and what would count as progress. The output contract requires every claim to cite retrieved passages. |
 | B | **Single model, prompted per tradition** | The same base model, prompted to answer as tradition *T*, with no partitioned retrieval |
 | C | **Single model, synthesising** | The same base model, asked to answer on behalf of all the traditions at once |
+| D | **Tradition-grounded agents on separate base models** | As in A, but each tradition's agent runs on a different base model |
+
+Conditions A, B and C share one base model, which isolates the effect of the architecture. Condition D asks where any distinctness comes from: agents built on one model may sound distinct while reasoning from the same defaults underneath, an appearance of diversity rather than diversity. Whether the base models should be open-weight or commercial is an open question (see below).
 
 ### Grounding stores
 
@@ -51,9 +54,11 @@ For each tradition there is a store of curated material: canonical texts, publis
 
 The probes are real problems on which the traditions are known to reason differently. Choosing them is itself a design question, and it is open (see below).
 
+Some probes are **counterfactual**: problems no text in a tradition answers directly, such as a new technology, or a familiar teaching story with one element changed. An agent cannot answer these by recalling a passage and must apply the tradition's reasoning.
+
 ### Judging
 
-Practitioners formed in each tradition read outputs from all three conditions without knowing which condition produced which. They judge:
+Practitioners formed in each tradition read outputs from all four conditions without knowing which condition produced which. They judge:
 
 1. **Identification.** Which tradition authored this?
 2. **Fidelity.** Does it reason *from inside* the tradition, or only use its vocabulary?
@@ -62,7 +67,11 @@ What counts as faithful is decided by people formed in the tradition, never by a
 
 ### Primary measure
 
-Identification accuracy by condition (A vs B vs C), per tradition and pooled.
+Identification accuracy by condition (A, B, C and D), per tradition and pooled.
+
+### Diversity of meaning
+
+Alongside practitioner judgement, we report how far apart in meaning the outputs of each condition are, measured with text embeddings and the Vendi Score. Counts of distinct words are not used, because vocabulary can keep growing while meaning narrows.
 
 ## Open protocol
 
@@ -82,7 +91,9 @@ We want to settle these questions with partners before the benchmark runs. Each 
 - **Traditions and probes.** Which traditions should the first round include, and which problems make good probes?
 - **Judges.** How many judges does each tradition need? How should they be invited so the judging is fair and recognised by the tradition, including traditions with no central authority?
 - **Licence.** Under what licence should the probes, data and code be published, given that some traditions hold knowledge that may only be shared in its own setting?
-- **Models.** Which models should be tested, and on what terms?
+- **Models.** Which models should be tested? Should the grounded agents run on open-weight models, which can be retrained and rerun by anyone, or on the commercial models most people use?
+- **The ecosystem.** How many base models, and of what kinds? The best level of diversity is specific to each setting, so it has to be found by testing.
+- **Retraining.** Should a later condition retrain models on a tradition's own material? Fine-tuning can reduce cultural knowledge and widen gaps between groups, and material trained into a model cannot be withdrawn by the community that shared it, so it would require that community's permission.
 - **Measurement.** Is identification plus fidelity the right pair of measures? What else would make the result convincing to you?
 
 Open an issue with a template from the **Issues** tab, or write to **hector@ibarraconsulting.com**.
@@ -96,7 +107,7 @@ We especially welcome:
 
 ## About WhatIfWe
 
-WhatIfWe is anchored in a non-profit structure. Contributions are held by a foundation, as a steward, on terms each community sets. A short brief for AI labs and funders is at [whatifwe.community/brief](https://whatifwe.community/brief).
+WhatIfWe is anchored in a non-profit structure. Contributions are held by a foundation, as a steward, on terms each community sets. A short brief for AI labs and funders is at [whatifwe.community/funders](https://whatifwe.community/funders).
 
 ## Licence
 
