@@ -5,7 +5,7 @@ Thank you for helping shape the WhatIfWe Open Benchmark. At this stage the most 
 ## Ways to contribute
 
 - **Propose a probe.** Suggest a real problem on which two or more traditions reason differently, and say what each tradition's reasoning would look like. Use the *Propose a probe* template.
-- **Raise a design question.** Challenge any part of the design: the conditions, the judging, the measures, or the stop condition. Use the *Design question* template.
+- **Raise a design question.** Challenge any part of the design: the conditions, the judging, the measures, or what a negative result should decide. Use the *Design question* template.
 - **Review from inside a tradition.** If you are formed in a tradition, tell us how it should be represented, who could judge for it, and what counts as faithful. Use the *Tradition review* template.
 
 ## Care with knowledge
